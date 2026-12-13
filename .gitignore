@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[oc]
+*.pyd
+*.so
+.Python
+build/
+dist/
+wheels/
+*.egg-info
+.eggs/
+
+# Environments and secrets
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+env/
+
+# Test and tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local databases and logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Zone.Identifier
