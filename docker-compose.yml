@@ -1,0 +1,45 @@
+services:
+  backend:
+    build: .
+    container_name: shadesathi-api
+    ports:
+      - "8002:8000"
+    environment:
+      APP_NAME: ${APP_NAME:-ShadeSathi}
+      DEBUG: ${DEBUG:-false}
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      DB_NAME: ${DB_NAME:-shadesathi}
+      DB_SCHEMA: ${DB_SCHEMA:-shadesathi}
+    volumes:
+      - ./app:/app/app
+      - ./alembic:/app/alembic
+      - ./alembic.ini:/app/alembic.ini
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: shadesathi-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+      POSTGRES_DB: ${DB_NAME:-shadesathi}
+    ports:
+      - "5433:5432"
+    volumes:
+      - shadesathi-db-data:/var/lib/postgresql/data
+      - ./scripts/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  shadesathi-db-data:
