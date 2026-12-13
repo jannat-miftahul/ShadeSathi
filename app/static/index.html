@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f4">
+    <title>ShadeSathi | Product catalog</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="ShadeSathi home">
+        <span class="brand-mark">S</span>
+        <span>ShadeSathi</span>
+      </a>
+      <div class="connection"><span id="connection-dot"></span><span id="connection-label">Checking database</span></div>
+    </header>
+
+    <main class="page">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">CATALOG MANAGEMENT</p>
+          <h1>Your products,<br><span>all in one place.</span></h1>
+          <p class="intro-copy">Browse inventory, update product details, and keep your catalog in sync.</p>
+        </div>
+        <div class="catalog-count">
+          <span id="product-count">0</span>
+          <span>products in catalog</span>
+        </div>
+      </section>
+
+      <section class="catalog-panel" aria-label="Product catalog">
+        <div class="toolbar">
+          <div class="search-wrap">
+            <label class="sr-only" for="search">Search products</label>
+            <input id="search" type="search" placeholder="Search products or brands">
+          </div>
+          <label class="sr-only" for="category-filter">Filter by category</label>
+          <select id="category-filter">
+            <option value="">All categories</option>
+            <option value="phone">Phones</option>
+            <option value="laptop">Laptops</option>
+            <option value="tablet">Tablets</option>
+            <option value="accessories">Accessories</option>
+          </select>
+          <button class="button button-primary" id="add-product" type="button"><span aria-hidden="true">+</span> Add product</button>
+        </div>
+
+        <div class="notice" id="notice" role="status" hidden></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Product</th>
+                <th scope="col">Brand</th>
+                <th scope="col">Category</th>
+                <th scope="col">Price</th>
+                <th scope="col">Stock</th>
+                <th scope="col"><span class="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="products">
+              <tr><td class="empty-cell" colspan="6">Loading catalog…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel-footer"><span id="result-count">Loading products</span><button class="text-button" id="refresh" type="button">Refresh catalog</button></div>
+      </section>
+      <footer>ShadeSathi <span>·</span> Catalog workspace</footer>
+    </main>
+
+    <dialog id="product-dialog">
+      <form id="product-form">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">CATALOG ITEM</p><h2 id="dialog-title">Add a product</h2></div>
+          <button class="icon-button" id="close-dialog" type="button" aria-label="Close dialog">×</button>
+        </div>
+        <input id="product-id" type="hidden">
+        <div class="form-grid">
+          <label class="wide">Product name<input id="name" name="name" maxlength="255" required></label>
+          <label>Slug<input id="slug" name="slug" maxlength="255" required></label>
+          <label>Brand<input id="brand" name="brand" maxlength="255" required></label>
+          <label>Category
+            <select id="category" name="category" required>
+              <option value="phone">Phone</option>
+              <option value="laptop">Laptop</option>
+              <option value="tablet">Tablet</option>
+              <option value="accessories">Accessories</option>
+            </select>
+          </label>
+          <label>Price (BDT)<input id="price" name="price" type="number" min="0.01" step="0.01" required></label>
+          <label>Stock<input id="stock" name="stock" type="number" min="0" step="1" required></label>
+          <label>Warranty (months)<input id="warrenty-months" name="warrenty_months" type="number" min="0" step="1" value="12" required></label>
+          <label class="wide">Description<textarea id="description" name="description" rows="3"></textarea></label>
+          <label class="wide">Specifications (JSON)<textarea id="specs" name="specs" rows="3">{}</textarea></label>
+          <label class="checkbox-label wide"><input id="is-active" name="is_active" type="checkbox" checked> Active product</label>
+        </div>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button class="button button-secondary" id="cancel-dialog" type="button">Cancel</button>
+          <button class="button button-primary" id="save-product" type="submit">Save product</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
