@@ -11,10 +11,11 @@ from app.db.base import Base, TimeStampMixin
 
 
 class Category(str, enum.Enum):
-    PHONE = "phone"
-    LAPTOP = "laptop"
-    TABLET = "tablet"
-    ACCESSORIES = "accessories"
+    LIPSTICK = "lipstick"
+    FOUNDATION = "foundation"
+    EYE = "eye"
+    BLUSH = "blush"
+    SKINCARE = "skincare"
 
 
 class Product(Base, TimeStampMixin):
@@ -37,9 +38,7 @@ class Product(Base, TimeStampMixin):
     is_active: Mapped[bool] = mapped_column(
         Boolean, default=True, server_default="true"
     )
-    warrenty_months: Mapped[int] = mapped_column(
-        Integer, default=12, server_default="12"
-    )
+    shelf_life_months: Mapped[int] = mapped_column(Integer, default=24, server_default="24")
     category: Mapped[Category] = mapped_column(
         Enum(
             Category,

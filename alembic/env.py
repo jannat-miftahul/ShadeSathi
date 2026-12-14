@@ -63,11 +63,15 @@ def run_migrations_offline() -> None:
 
 def do_run_migrations(connection: Connection) -> None:
     schema = get_settings().DB_SCHEMA
+    if not schema.replace("_", "").isalnum():
+        raise ValueError("DB_SCHEMA must contain only letters, numbers, and underscores")
+    connection.execute(text(f'CREATE SCHEMA IF NOT EXISTS "{schema}"'))
     connection.execute(text(f'SET search_path TO "{schema}", public'))
     connection.commit()
     context.configure(
         connection=connection,
         target_metadata=target_metadata,
+        version_table_schema=schema,
     )
     with context.begin_transaction():
         context.run_migrations()

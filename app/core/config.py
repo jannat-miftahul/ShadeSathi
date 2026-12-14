@@ -1,6 +1,6 @@
 from functools import lru_cache
 
-from pydantic import SecretStr
+from pydantic import SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import URL
 
@@ -9,12 +9,26 @@ class Settings(BaseSettings):
     APP_NAME: str = "ShadeSathi"
     DEBUG: bool = False
 
-    DB_HOST: str = "db"
+    DB_HOST: str
     DB_PORT: int = 5432
-    DB_USER: str = "postgres"
-    DB_PASSWORD: SecretStr = SecretStr("postgres")
-    DB_NAME: str = "shadesathi"
+    DB_USER: str
+    DB_PASSWORD: SecretStr
+    DB_NAME: str
     DB_SCHEMA: str = "shadesathi"
+    JWT_SECRET: SecretStr
+    LLM_API_KEY: SecretStr
+    LLM_BASE_URL: str = "https://api.openai.com/v1"
+    LLM_MODEL: str = "gpt-4o-mini"
+    EMBEDDING_BASE_URL: str = "http://embeddings:80"
+    EMBEDDING_MODEL: str = "intfloat/multilingual-e5-small"
+    EMBEDDING_DIMENSION: int = 384
+
+    @field_validator("JWT_SECRET")
+    @classmethod
+    def validate_jwt_secret(cls, value: SecretStr) -> SecretStr:
+        if len(value.get_secret_value()) < 32:
+            raise ValueError("JWT_SECRET must be at least 32 characters")
+        return value
 
     @property
     def DATABASE_URL(self) -> URL:
