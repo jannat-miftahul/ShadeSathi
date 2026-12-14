@@ -14,9 +14,9 @@ services:
       DB_NAME: ${DB_NAME:?Set DB_NAME in .env}
       DB_SCHEMA: ${DB_SCHEMA:-shadesathi}
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
-      LLM_API_KEY: ${LLM_API_KEY:?Set LLM_API_KEY in .env}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:?Set OPENAI_API_KEY in .env}
       LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
-      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-5.6-sol}
       EMBEDDING_BASE_URL: http://embeddings:80
       EMBEDDING_MODEL: ${EMBEDDING_MODEL:-intfloat/multilingual-e5-small}
       EMBEDDING_DIMENSION: ${EMBEDDING_DIMENSION:-384}

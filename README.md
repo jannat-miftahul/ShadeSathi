@@ -1,119 +1,171 @@
 # ShadeSathi
 
-ShadeSathi is a multilingual sales assistant and lightweight order workspace for small Bangladeshi makeup and skincare sellers who sell through Facebook pages or small websites. It helps answer repetitive shade, stock, order-status and shop-policy questions using the catalog, customer-owned orders and the shop's own documents.
+ShadeSathi is a multilingual cosmetics sales assistant and catalog workspace for small Bangladeshi beauty shops. It combines a searchable product catalog, authenticated customer orders, low stock reporting, policy aware AI chat, and an MCP server in one FastAPI application.
 
-## Why a small shop would pay
+## Live deployment
 
-The target customer is an independent cosmetics seller handling dozens of daily inbox questions. ShadeSathi returns current stock and order details from one database, keeps orders and customer history together, and answers policy questions from the seller's own documents. This reduces repeated manual replies and stock mistakes compared with a paper ledger, spreadsheet or Facebook inbox alone. A practical model is a monthly subscription per shop, with an optional one-time catalog and policy setup fee; a per-order commission is another option.
+- App: <https://shadesathi-api.onrender.com/>
+- API documentation: <https://shadesathi-api.onrender.com/docs>
+- Health: <https://shadesathi-api.onrender.com/health>
+- Database and pgvector health: <https://shadesathi-api.onrender.com/health/db>
+- Repository: <https://github.com/jannat-miftahul/ShadeSathi>
 
-## Setup
+The deployed catalog is seeded with 35 sample products. Visitors can browse without an account; sign in or register to place orders and use the sales assistant. There is no public demo administrator account.
 
-Requirements: Python 3.12, uv, and Docker Compose. Copy `.env.example` to `.env`; set a private database password, a random `JWT_SECRET` of at least 32 characters, and `OPENAI_API_KEY`.
+## Features
 
-```bash
-cp .env.example .env
-# edit .env secrets
-docker compose up --build -d
-docker compose ps
-```
+- Product search and category filtering, with stock and BDT prices.
+- Authenticated customer registration, login, and order history.
+- Admin protected product management, order status updates, and low stock reporting.
+- Sales chat with product and order tools plus retrieval from shop policy documents.
+- English, Bangla, and Banglish chat support.
+- MCP tools, a catalog summary resource, and a Bangla new arrival prompt over streamable HTTP or stdio.
+- PostgreSQL with pgvector, Alembic migrations, Docker Compose, and a Render Blueprint.
 
-The backend runs Alembic migrations automatically at startup. Postgres uses the pgvector image; Compose starts the multilingual E5 embedding service and waits for both dependencies. Load products and accounts, then ingest the included shop policies:
+## Local development with Docker Compose
 
-```bash
-docker compose exec backend python scripts/seed_products.py
-docker compose exec backend python scripts/seed_users_orders.py
-docker compose exec backend python scripts/ingest.py
-```
+Requirements: Docker with Compose, and an OpenAI API key for chat. The local Compose stack uses PostgreSQL with pgvector and a multilingual E5 embeddings container.
 
-Local web app: <http://localhost:8002/>. Swagger: <http://localhost:8002/docs>. MCP streamable HTTP endpoint: <http://localhost:8002/mcp>.
+1. Create the local environment file and set a database password, a random `JWT_SECRET` with at least 32 characters, and your OpenAI API key:
 
-### Demo accounts
+   ```bash
+   cp .env.example .env
+   ```
+
+2. Start the app, database, and embeddings service:
+
+   ```bash
+   docker compose up --build -d
+   docker compose ps
+   ```
+
+   Database migrations run automatically when the backend starts. Check the service at <http://localhost:8002/health> and open the app at <http://localhost:8002/>.
+
+3. Load the sample catalog and local demo accounts, then index the included shop policies:
+
+   ```bash
+   docker compose exec backend python scripts/seed_products.py
+   docker compose exec backend python scripts/seed_users_orders.py
+   docker compose exec backend python scripts/ingest.py
+   ```
+
+4. Open the interactive API docs at <http://localhost:8002/docs>. The local MCP streamable HTTP endpoint is <http://localhost:8002/mcp>.
+
+The local-only demo accounts created by `seed_users_orders.py` are:
 
 - Admin: `admin@shadesathi.demo` / `ShadeSathiDemo!26`
 - Customer: `farhana@shadesathi.demo` / `ShadeSathiDemo!26`
 
-These are local demo credentials; replace them before any public deployment.
+Do not use these credentials in a public deployment.
+
+### Run Uvicorn outside Docker
+
+The database and embeddings services still need to be running. Install dependencies and start those services first:
+
+```bash
+uv sync --dev
+docker compose up -d db embeddings
+```
+
+The `.env.example` values target the host ports exposed by Compose (`5433` for PostgreSQL and `8080` for embeddings). Apply migrations and run the API:
+
+```bash
+uv run alembic upgrade head
+uv run uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+The app will be at <http://localhost:8000/> and the docs at <http://localhost:8000/docs>. In another terminal, load local demo data with `uv run python scripts/seed_products.py`, `uv run python scripts/seed_users_orders.py`, and `uv run python scripts/ingest.py`.
+
+## Configuration
+
+Copy `.env.example` to `.env` for local development. Important settings:
+
+| Variable | Purpose |
+| --- | --- |
+| `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | PostgreSQL connection |
+| `JWT_SECRET` | Signing key for expiring access tokens; use at least 32 random characters |
+| `OPENAI_API_KEY` | OpenAI chat and embedding API access |
+| `OPENAI_MODEL` | Chat model; defaults to `gpt-5.6-sol` |
+| `EMBEDDING_PROVIDER` | `tei` locally, `openai` on Render |
+| `EMBEDDING_MODEL` | Local multilingual E5 or OpenAI `text-embedding-3-small` |
+| `EMBEDDING_DIMENSION` | Vector size; configured as `384` |
+
+Keep `.env` private. It is ignored by Git. Never paste secrets into source files or commit them.
+
+## Render deployment
+
+The root `render.yaml` is a Blueprint for the Docker web service and PostgreSQL database. In the Render dashboard, create a Blueprint from this repository and provide `OPENAI_API_KEY` when prompted. The Blueprint generates `JWT_SECRET`, connects the database, and configures OpenAI chat and embeddings. The web service applies database migrations at startup, loads the sample catalog, and ingests the shop policies once.
+
+The current deployment uses the free plan. Free services can take time to wake after inactivity, and the free database has a scheduled expiry; check the Render dashboard for its current status and retention date.
 
 ## API examples
 
 Register a customer:
 
 ```bash
-curl -X POST http://localhost:8002/api/v1/auth/register -H 'Content-Type: application/json' \
+curl -X POST http://localhost:8002/api/v1/auth/register \
+  -H 'Content-Type: application/json' \
   -d '{"email":"buyer@example.com","password":"change-me-123","full_name":"Ayesha Rahman"}'
 ```
 
-Login and save the returned token:
+Log in to get a bearer token:
 
 ```bash
-curl -X POST http://localhost:8002/api/v1/auth/login -H 'Content-Type: application/json' \
-  -d '{"email":"admin@shadesathi.demo","password":"ShadeSathiDemo!26"}'
+curl -X POST http://localhost:8002/api/v1/auth/login \
+  -H 'Content-Type: application/json' \
+  -d '{"email":"buyer@example.com","password":"change-me-123"}'
 ```
 
-Admin product CRUD uses `Authorization: Bearer $TOKEN`:
+List in-stock foundations:
 
 ```bash
-curl 'http://localhost:8002/api/v1/products?category=foundation&skin_type=oily&in_stock=true'
-curl -X POST http://localhost:8002/api/v1/products -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
-  -d '{"name":"Demo Foundation — Medium Warm","slug":"demo-foundation-medium-warm","brand":"Rongdhonu Beauty","category":"foundation","price":1290,"stock":8,"shelf_life_months":24,"specs":{"skin_type":"oily","shade":"Medium 03","undertone":"warm","finish":"natural","volume":"30 ml","ingredients":["castor seed oil"],"vegan":true}}'
+curl 'http://localhost:8002/api/v1/products?category=foundation&in_stock=true'
 ```
 
-Use the returned product `id` to update or remove it:
+Ask the sales assistant (replace `$TOKEN` with the login token):
 
 ```bash
-curl -X PATCH http://localhost:8002/api/v1/products/PRODUCT_ID -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \\
-  -d '{"price":1190,"stock":10}'
-curl -X DELETE http://localhost:8002/api/v1/products/PRODUCT_ID -H "Authorization: Bearer $TOKEN"
-```
-
-Create and view orders at `POST /api/v1/orders` and `GET /api/v1/orders`; customers see only their own orders. Admins can update status with `PATCH /api/v1/orders/{id}/status`. Chat accepts recent messages:
-
-```bash
-curl -X POST http://localhost:8002/api/v1/chat -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+curl -X POST http://localhost:8002/api/v1/chat \
+  -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: application/json' \
   -d '{"messages":[{"role":"user","content":"Show me an in-stock warm foundation under 1500 taka"}]}'
 ```
 
-## Data flows
-
-```mermaid
-flowchart LR
-  Client --> Controller[API controller /api/v1]
-  Controller --> Depends[Depends: DB, user, role]
-  Depends --> Service --> Repository --> Postgres --> Schema[Pydantic response]
-  Chat[Chat controller] --> ChatService --> LLM[LLM integration]
-  LLM --> Decide[Model selects tool] --> Tool[DB or policy tool]
-  Tool --> Repo[Repository and services] --> LLM --> Answer
-  Ingest[Policy files] --> Chunks --> Embed[Embedding service] --> Vector[(pgvector)]
-  Question --> QueryEmbed --> Vector --> Retrieved[Relevant chunks or explicit no-result]
-  Retrieved --> LLM
-  MCPClient --> MCP[HTTP /mcp or stdio] --> MCPTools[Tools, resource, prompt] --> Services --> Postgres
-  Register --> Hash[Argon2 password hash] --> Users[(users table)]
-  Login --> JWT[Expiring JWT]
-  Request --> Verify[Verify JWT and read role from DB] --> Depends
-```
+Customer orders are available at `POST /api/v1/orders` and `GET /api/v1/orders`. Admin only product, inventory, and order-management endpoints are listed in Swagger.
 
 ## MCP
 
-The Python MCP server can run over stdio:
+Run the MCP server over stdio:
 
 ```bash
 uv run python -m app.mcp_server
 ```
 
-Example Claude Desktop configuration:
+Example Claude Desktop configuration (replace the directory with the absolute local path):
 
 ```json
-{"mcpServers":{"shadesathi":{"command":"uv","args":["--directory","/absolute/path/to/ShadeSathi","run","python","-m","app.mcp_server"],"env":{"DB_HOST":"localhost","DB_PORT":"5433"}}}}
+{
+  "mcpServers": {
+    "shadesathi": {
+      "command": "uv",
+      "args": ["--directory", "/absolute/path/to/ShadeSathi", "run", "python", "-m", "app.mcp_server"],
+      "env": {"DB_HOST": "localhost", "DB_PORT": "5433"}
+    }
+  }
+}
 ```
 
-The server exposes `search_products`, `low_stock_report`, the `shop://catalog/summary` resource and the `new_arrival_post` Bangla prompt.
+The server exposes `search_products`, `low_stock_report`, the `shop://catalog/summary` resource, and the `new_arrival_post` prompt.
 
-## Deployment
+## Project layout
 
-`render.yaml` provisions a Docker web service and Postgres. On Render, set `OPENAI_API_KEY`; the Blueprint generates `JWT_SECRET` and uses the same OpenAI key for chat and 384-dimensional `text-embedding-3-small` vectors. In Docker Compose, the app keeps using the local multilingual E5 embedding container. The live Swagger page is `/docs`.
-
-## Submission links
-
-- Git repository: [Add repository link](https://github.com/)
-- Google Drive demo video: [Add shareable video link](https://drive.google.com/)
-- Live Swagger: [Add Render `/docs` link](https://render.com/)
+```text
+app/                 FastAPI routes, services, models, integrations, MCP server
+alembic/             Database migrations
+data/knowledge/      Shop policy documents used by retrieval
+scripts/             Product, demo user/order, and policy ingestion scripts
+tests/               Automated tests
+Dockerfile           Production container image
+docker-compose.yml   Local API, PostgreSQL, and embeddings stack
+render.yaml          Render Blueprint
+```
