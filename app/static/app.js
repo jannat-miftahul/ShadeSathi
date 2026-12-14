@@ -5,13 +5,14 @@ const productDialog = document.querySelector("#product-dialog");
 const productForm = document.querySelector("#product-form");
 const formError = document.querySelector("#form-error");
 const notice = document.querySelector("#notice");
-const state = { products: [] };
+const state = { products: [], token: localStorage.getItem("shadesathi_token"), user: null, messages: [] };
 
 const categoryLabels = {
-  phone: "Phone",
-  laptop: "Laptop",
-  tablet: "Tablet",
-  accessories: "Accessories",
+  lipstick: "Lipstick",
+  foundation: "Foundation",
+  eye: "Eye",
+  blush: "Blush",
+  skincare: "Skincare",
 };
 
 const money = new Intl.NumberFormat("en-BD", {
@@ -82,18 +83,20 @@ function renderProducts() {
     const actions = document.createElement("td");
     const actionGroup = document.createElement("div");
     actionGroup.className = "row-actions";
-    for (const [action, label, symbol] of [
-      ["edit", `Edit ${product.name}`, "Edit"],
-      ["delete", `Delete ${product.name}`, "Delete"],
-    ]) {
-      const button = document.createElement("button");
-      button.className = "icon-button";
-      button.type = "button";
-      button.dataset.action = action;
-      button.dataset.id = product.id;
-      button.setAttribute("aria-label", label);
-      button.textContent = symbol;
-      actionGroup.append(button);
+    if (state.user?.role === "admin") {
+      for (const [action, label, symbol] of [
+        ["edit", `Edit ${product.name}`, "Edit"],
+        ["delete", `Delete ${product.name}`, "Delete"],
+      ]) {
+        const button = document.createElement("button");
+        button.className = "icon-button";
+        button.type = "button";
+        button.dataset.action = action;
+        button.dataset.id = product.id;
+        button.setAttribute("aria-label", label);
+        button.textContent = symbol;
+        actionGroup.append(button);
+      }
     }
     actions.append(actionGroup);
 
@@ -112,12 +115,16 @@ function renderProducts() {
 async function request(url, options = {}) {
   const response = await fetch(url, {
     ...options,
-    headers: { "Content-Type": "application/json", ...options.headers },
+    headers: { "Content-Type": "application/json", ...(state.token ? { Authorization: `Bearer ${state.token}` } : {}), ...options.headers },
   });
   if (response.status === 204) return null;
   const body = await response.json().catch(() => ({}));
   if (!response.ok) {
-    const message = typeof body.detail === "string" ? body.detail : "Request failed.";
+    const message = typeof body.detail === "string"
+      ? body.detail
+      : Array.isArray(body.detail)
+        ? body.detail.map((item) => item.msg).filter(Boolean).join("; ")
+        : "Request failed.";
     throw new Error(message);
   }
   return body;
@@ -126,7 +133,7 @@ async function request(url, options = {}) {
 async function loadProducts() {
   notice.hidden = true;
   try {
-    state.products = await request("/api/products?limit=500");
+    state.products = await request("/api/v1/products?limit=100");
     renderProducts();
   } catch (error) {
     notice.textContent = `Could not load products: ${error.message}`;
@@ -173,7 +180,7 @@ function openDialog(product = null) {
   document.querySelector("#category").value = product?.category || "phone";
   document.querySelector("#price").value = product?.price ?? "";
   document.querySelector("#stock").value = product?.stock ?? 0;
-  document.querySelector("#warrenty-months").value = product?.warrenty_months ?? 12;
+  document.querySelector("#shelf-life-months").value = product?.shelf_life_months ?? 24;
   document.querySelector("#description").value = product?.description || "";
   document.querySelector("#specs").value = JSON.stringify(product?.specs || {}, null, 2);
   document.querySelector("#is-active").checked = product?.is_active ?? true;
@@ -209,7 +216,7 @@ productsBody.addEventListener("click", async (event) => {
   }
   if (button.dataset.action === "delete" && window.confirm(`Delete "${product.name}"?`)) {
     try {
-      await request(`/api/products/${product.id}`, { method: "DELETE" });
+      await request(`/api/v1/products/${product.id}`, { method: "DELETE" });
       await loadProducts();
     } catch (error) {
       notice.textContent = `Could not delete product: ${error.message}`;
@@ -241,7 +248,7 @@ productForm.addEventListener("submit", async (event) => {
     category: document.querySelector("#category").value,
     price: Number(document.querySelector("#price").value),
     stock: Number(document.querySelector("#stock").value),
-    warrenty_months: Number(document.querySelector("#warrenty-months").value),
+    shelf_life_months: Number(document.querySelector("#shelf-life-months").value),
     description: document.querySelector("#description").value.trim(),
     specs,
     is_active: document.querySelector("#is-active").checked,
@@ -249,7 +256,7 @@ productForm.addEventListener("submit", async (event) => {
   const button = document.querySelector("#save-product");
   button.disabled = true;
   try {
-    await request(id ? `/api/products/${id}` : "/api/products", {
+    await request(id ? `/api/v1/products/${id}` : "/api/v1/products", {
       method: id ? "PUT" : "POST",
       body: JSON.stringify(payload),
     });
@@ -265,3 +272,95 @@ productForm.addEventListener("submit", async (event) => {
 
 loadProducts();
 checkDatabase();
+
+function updateAccount() {
+  const loggedIn = Boolean(state.user);
+  document.querySelector("#account-label").textContent = loggedIn
+    ? `${state.user.full_name} · ${state.user.role}`
+    : "Sign in to place orders or manage the catalog";
+  document.querySelector("#login-form").hidden = loggedIn;
+  document.querySelector("#logout").hidden = !loggedIn;
+  document.querySelector("#add-product").hidden = state.user?.role !== "admin";
+  renderProducts();
+}
+
+async function loadOrders() {
+  const target = document.querySelector("#orders-list");
+  try {
+    const orders = await request("/api/v1/orders");
+    target.replaceChildren();
+    if (!orders.length) { target.textContent = "No orders yet."; return; }
+    for (const order of orders) {
+      const row = document.createElement("p");
+      row.textContent = `${order.id.slice(0, 8)} · ${order.status} · ${money.format(Number(order.total))}`;
+      target.append(row);
+    }
+  } catch (error) { target.textContent = error.message; }
+}
+
+async function loadLowStock() {
+  const target = document.querySelector("#low-stock-list");
+  try {
+    const products = await request("/api/v1/admin/low-stock?threshold=5");
+    target.replaceChildren();
+    if (!products.length) { target.textContent = "No low-stock products."; return; }
+    for (const product of products) {
+      const row = document.createElement("p");
+      row.textContent = `${product.name} · ${product.stock} left`;
+      target.append(row);
+    }
+  } catch (error) { target.textContent = error.message; }
+}
+
+document.querySelector("#login-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  try {
+    const result = await request("/api/v1/auth/login", { method: "POST", body: JSON.stringify({
+      email: document.querySelector("#login-email").value,
+      password: document.querySelector("#login-password").value,
+    }) });
+    state.token = result.access_token;
+    localStorage.setItem("shadesathi_token", state.token);
+    state.user = result.user;
+    updateAccount();
+    await Promise.all([loadOrders(), loadLowStock()]);
+  } catch (error) { notice.textContent = error.message; notice.hidden = false; }
+});
+
+document.querySelector("#logout").addEventListener("click", () => {
+  state.token = null; state.user = null; state.messages = [];
+  localStorage.removeItem("shadesathi_token");
+  document.querySelector("#orders-list").textContent = "Sign in to view your orders.";
+  document.querySelector("#low-stock-list").textContent = "Administrator sign in required.";
+  const chatArea = document.querySelector("#chat-messages");
+  chatArea.replaceChildren();
+  const note = document.createElement("p");
+  note.className = "chat-note";
+  note.textContent = "Sign in to ask about shades, stock, orders, or shop policies.";
+  chatArea.append(note);
+  updateAccount();
+});
+document.querySelector("#load-orders").addEventListener("click", loadOrders);
+document.querySelector("#load-low-stock").addEventListener("click", loadLowStock);
+document.querySelector("#chat-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const input = document.querySelector("#chat-input");
+  const text = input.value.trim();
+  if (!text) return;
+  const area = document.querySelector("#chat-messages");
+  const question = document.createElement("p"); question.className = "chat-user"; question.textContent = text; area.append(question);
+  state.messages.push({ role: "user", content: text }); input.value = "";
+  try {
+    const answer = await request("/api/v1/chat", { method: "POST", body: JSON.stringify({ messages: state.messages }) });
+    state.messages.push({ role: "assistant", content: answer.answer });
+    const reply = document.createElement("p"); reply.className = "chat-answer"; reply.textContent = answer.answer;
+    const trace = document.createElement("small");
+    trace.textContent = [...(answer.tools_used || []), ...(answer.sources || [])].join(" · ") || "No tool or document used";
+    area.append(reply, trace); area.scrollTop = area.scrollHeight;
+  } catch (error) { const reply = document.createElement("p"); reply.textContent = error.message; area.append(reply); }
+});
+
+if (state.token) {
+  request("/api/v1/auth/me").then((user) => { state.user = user; updateAccount(); loadOrders(); loadLowStock(); })
+    .catch(() => { state.token = null; localStorage.removeItem("shadesathi_token"); updateAccount(); });
+} else updateAccount();

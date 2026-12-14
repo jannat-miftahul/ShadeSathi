@@ -1,50 +1,772 @@
 [
-  {"slug": "samsung-galaxy-a35-8-256", "name": "Samsung Galaxy A35 5G (8/256 GB)", "brand": "Samsung", "category": "phone", "price": 42999, "stock": 18, "warrenty_months": 12,
-   "description": "Mid-range 5G phone with a 120 Hz AMOLED display and an IP67 rating.",
-   "specs": {"chipset": "Exynos 1380", "ram_gb": 8, "storage_gb": 256, "display": "6.6\" AMOLED", "refresh_rate_hz": 120, "battery_mah": 5000}},
-  {"slug": "samsung-galaxy-a35-8-128", "name": "Samsung Galaxy A35 5G (8/128 GB)", "brand": "Samsung", "category": "phone", "price": 38999, "stock": 0, "warrenty_months": 12,
-   "description": "Mid-range 5G phone with a 120 Hz AMOLED display and an IP67 rating.",
-   "specs": {"chipset": "Exynos 1380", "ram_gb": 8, "storage_gb": 128, "display": "6.6\" AMOLED", "refresh_rate_hz": 120, "battery_mah": 5000}},
-  {"slug": "xiaomi-redmi-note-13-8-256", "name": "Xiaomi Redmi Note 13 (8/256 GB)", "brand": "Xiaomi", "category": "phone", "price": 24999, "stock": 32, "warrenty_months": 12,
-   "description": "Budget phone with a 108 MP camera and a 120 Hz AMOLED screen.",
-   "specs": {"chipset": "Snapdragon 685", "ram_gb": 8, "storage_gb": 256, "display": "6.67\" AMOLED", "refresh_rate_hz": 120, "battery_mah": 5000}},
-  {"slug": "poco-x6-pro-12-512", "name": "POCO X6 Pro (12/512 GB)", "brand": "Xiaomi", "category": "phone", "price": 36999, "stock": 9, "warrenty_months": 12,
-   "description": "Performance-focused phone popular for gaming at its price.",
-   "specs": {"chipset": "Dimensity 8300 Ultra", "ram_gb": 12, "storage_gb": 512, "display": "6.67\" AMOLED", "refresh_rate_hz": 120, "battery_mah": 5000}},
-  {"slug": "realme-12-pro-8-256", "name": "Realme 12 Pro 5G (8/256 GB)", "brand": "Realme", "category": "phone", "price": 34999, "stock": 14, "warrenty_months": 12,
-   "description": "Camera-focused mid-ranger with a portrait telephoto lens.",
-   "specs": {"chipset": "Snapdragon 6 Gen 1", "ram_gb": 8, "storage_gb": 256, "display": "6.7\" AMOLED", "refresh_rate_hz": 120, "battery_mah": 5000}},
-  {"slug": "iphone-15-128", "name": "Apple iPhone 15 (128 GB)", "brand": "Apple", "category": "phone", "price": 124999, "stock": 6, "warrenty_months": 12,
-   "description": "Apple's standard 2023 iPhone with USB-C and Dynamic Island.",
-   "specs": {"chipset": "A16 Bionic", "ram_gb": 6, "storage_gb": 128, "display": "6.1\" OLED", "refresh_rate_hz": 60, "battery_mah": 3349}},
-  {"slug": "asus-vivobook-15-i5-16-512", "name": "ASUS Vivobook 15 (Core i5, 16/512 GB)", "brand": "ASUS", "category": "laptop", "price": 72500, "stock": 7, "warrenty_months": 24,
-   "description": "Everyday 15-inch laptop, good for students and office work.",
-   "specs": {"cpu": "Intel Core i5-1335U", "ram_gb": 16, "storage_gb": 512, "display": "15.6\" FHD IPS", "gpu": "Intel Iris Xe", "weight_kg": 1.7}},
-  {"slug": "lenovo-ideapad-slim-3-r5-8-512", "name": "Lenovo IdeaPad Slim 3 (Ryzen 5, 8/512 GB)", "brand": "Lenovo", "category": "laptop", "price": 61500, "stock": 11, "warrenty_months": 24,
-   "description": "Light budget laptop with long battery life.",
-   "specs": {"cpu": "AMD Ryzen 5 7520U", "ram_gb": 8, "storage_gb": 512, "display": "15.6\" FHD", "gpu": "AMD Radeon 610M", "weight_kg": 1.6}},
-  {"slug": "hp-victus-15-i5-16-512-rtx3050", "name": "HP Victus 15 (Core i5, RTX 3050)", "brand": "HP", "category": "laptop", "price": 98500, "stock": 4, "warrenty_months": 24,
-   "description": "Entry-level gaming laptop with a dedicated GPU and 144 Hz screen.",
-   "specs": {"cpu": "Intel Core i5-12450H", "ram_gb": 16, "storage_gb": 512, "display": "15.6\" FHD 144 Hz", "gpu": "NVIDIA RTX 3050", "weight_kg": 2.3}},
-  {"slug": "macbook-air-m2-8-256", "name": "Apple MacBook Air M2 (8/256 GB)", "brand": "Apple", "category": "laptop", "price": 124500, "stock": 5, "warrenty_months": 12,
-   "description": "Thin, fanless laptop with all-day battery life.",
-   "specs": {"cpu": "Apple M2", "ram_gb": 8, "storage_gb": 256, "display": "13.6\" Liquid Retina", "gpu": "8-core integrated", "weight_kg": 1.24}},
-  {"slug": "ipad-10th-gen-64", "name": "Apple iPad 10th Gen (64 GB, Wi-Fi)", "brand": "Apple", "category": "tablet", "price": 52500, "stock": 8, "warrenty_months": 12,
-   "description": "Standard iPad with a 10.9-inch display and USB-C.",
-   "specs": {"chipset": "A14 Bionic", "ram_gb": 4, "storage_gb": 64, "display": "10.9\" Liquid Retina", "battery_mah": 7606}},
-  {"slug": "samsung-galaxy-tab-a9-plus-4-64", "name": "Samsung Galaxy Tab A9+ (4/64 GB)", "brand": "Samsung", "category": "tablet", "price": 26999, "stock": 15, "warrenty_months": 12,
-   "description": "Affordable 11-inch tablet for video and online classes.",
-   "specs": {"chipset": "Snapdragon 695", "ram_gb": 4, "storage_gb": 64, "display": "11\" LCD 90 Hz", "battery_mah": 7040}},
-  {"slug": "anker-powercore-20000", "name": "Anker PowerCore 20000 mAh Power Bank", "brand": "Anker", "category": "accessories", "price": 3950, "stock": 40, "warrenty_months": 18,
-   "description": "High-capacity power bank that charges a phone about four times.",
-   "specs": {"type": "power bank", "capacity_mah": 20000, "output_w": 20}},
-  {"slug": "xiaomi-redmi-buds-5", "name": "Xiaomi Redmi Buds 5", "brand": "Xiaomi", "category": "accessories", "price": 3499, "stock": 25, "warrenty_months": 6,
-   "description": "Wireless earbuds with active noise cancellation.",
-   "specs": {"type": "earbuds", "anc": true, "battery_hours": 40}},
-  {"slug": "logitech-m331-silent", "name": "Logitech M331 Silent Plus Mouse", "brand": "Logitech", "category": "accessories", "price": 1650, "stock": 50, "warrenty_months": 12,
-   "description": "Wireless mouse with quiet clicks.",
-   "specs": {"type": "mouse", "connection": "USB receiver", "battery_months": 24}},
-  {"slug": "baseus-65w-gan-charger", "name": "Baseus 65W GaN Charger", "brand": "Baseus", "category": "accessories", "price": 2890, "stock": 0, "warrenty_months": 12,
-   "description": "Compact fast charger for phones and laptops.",
-   "specs": {"type": "charger", "output_w": 65, "ports": 3}}
+  {
+    "slug": "meghla-lipstick-01",
+    "name": "Velvet Matte Lip Color — Cocoa Rose",
+    "brand": "Meghla Skin",
+    "category": "lipstick",
+    "price": 640,
+    "stock": 12,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo lipstick from Meghla Skin, offered in Cocoa Rose.",
+    "specs": {
+      "skin_type": "dry",
+      "shade": "Cocoa Rose",
+      "undertone": "warm",
+      "finish": "matte",
+      "volume": "3.8 g",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": true
+    }
+  },
+  {
+    "slug": "rongdhonu-lipstick-02",
+    "name": "Soft Satin Lipstick — Petal Nude",
+    "brand": "Rongdhonu Beauty",
+    "category": "lipstick",
+    "price": 550,
+    "stock": 19,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo lipstick from Rongdhonu Beauty, offered in Petal Nude.",
+    "specs": {
+      "skin_type": "combination",
+      "shade": "Petal Nude",
+      "undertone": "neutral",
+      "finish": "satin",
+      "volume": "4 g",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": true
+    }
+  },
+  {
+    "slug": "meghla-lipstick-03",
+    "name": "Dhaka Dusk Liquid Lip — Brick Chai",
+    "brand": "Meghla Skin",
+    "category": "lipstick",
+    "price": 720,
+    "stock": 26,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo lipstick from Meghla Skin, offered in Brick Chai.",
+    "specs": {
+      "skin_type": "normal",
+      "shade": "Brick Chai",
+      "undertone": "warm",
+      "finish": "matte",
+      "volume": "5 ml",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": false
+    }
+  },
+  {
+    "slug": "rongdhonu-lipstick-04",
+    "name": "Jamuna Berry Lip Cream — Berry Jam",
+    "brand": "Rongdhonu Beauty",
+    "category": "lipstick",
+    "price": 700,
+    "stock": 33,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo lipstick from Rongdhonu Beauty, offered in Berry Jam.",
+    "specs": {
+      "skin_type": "all",
+      "shade": "Berry Jam",
+      "undertone": "cool",
+      "finish": "velvet",
+      "volume": "5 ml",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": true
+    }
+  },
+  {
+    "slug": "meghla-lipstick-05",
+    "name": "Shonar Bangla Lipstick — Terracotta",
+    "brand": "Meghla Skin",
+    "category": "lipstick",
+    "price": 650,
+    "stock": 0,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo lipstick from Meghla Skin, offered in Terracotta.",
+    "specs": {
+      "skin_type": "oily",
+      "shade": "Terracotta",
+      "undertone": "warm",
+      "finish": "satin",
+      "volume": "4 g",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": true
+    }
+  },
+  {
+    "slug": "rongdhonu-lipstick-06",
+    "name": "Meghla Moisture Lip Color — Mauve Cloud",
+    "brand": "Rongdhonu Beauty",
+    "category": "lipstick",
+    "price": 490,
+    "stock": 9,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo lipstick from Rongdhonu Beauty, offered in Mauve Cloud.",
+    "specs": {
+      "skin_type": "dry",
+      "shade": "Mauve Cloud",
+      "undertone": "cool",
+      "finish": "creamy",
+      "volume": "4 g",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": false
+    }
+  },
+  {
+    "slug": "meghla-lipstick-07",
+    "name": "Rongdhonu Longwear Lip — Rosewood",
+    "brand": "Meghla Skin",
+    "category": "lipstick",
+    "price": 800,
+    "stock": 16,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo lipstick from Meghla Skin, offered in Rosewood.",
+    "specs": {
+      "skin_type": "combination",
+      "shade": "Rosewood",
+      "undertone": "neutral",
+      "finish": "matte",
+      "volume": "4 g",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": true
+    }
+  },
+  {
+    "slug": "rongdhonu-lipstick-08",
+    "name": "Monsoon Tint Balm — Guava Glow",
+    "brand": "Rongdhonu Beauty",
+    "category": "lipstick",
+    "price": 450,
+    "stock": 23,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo lipstick from Rongdhonu Beauty, offered in Guava Glow.",
+    "specs": {
+      "skin_type": "normal",
+      "shade": "Guava Glow",
+      "undertone": "warm",
+      "finish": "dewy",
+      "volume": "4 g",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": true
+    }
+  },
+  {
+    "slug": "meghla-foundation-09",
+    "name": "Everyday Skin Tint — Fair 01",
+    "brand": "Meghla Skin",
+    "category": "foundation",
+    "price": 990,
+    "stock": 30,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo foundation from Meghla Skin, offered in Fair 01.",
+    "specs": {
+      "skin_type": "all",
+      "shade": "Fair 01",
+      "undertone": "cool",
+      "finish": "natural",
+      "volume": "30 ml",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": false
+    }
+  },
+  {
+    "slug": "rongdhonu-foundation-10",
+    "name": "Everyday Skin Tint — Medium 03",
+    "brand": "Rongdhonu Beauty",
+    "category": "foundation",
+    "price": 1140,
+    "stock": 37,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo foundation from Rongdhonu Beauty, offered in Medium 03.",
+    "specs": {
+      "skin_type": "oily",
+      "shade": "Medium 03",
+      "undertone": "warm",
+      "finish": "natural",
+      "volume": "30 ml",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": true
+    }
+  },
+  {
+    "slug": "meghla-foundation-11",
+    "name": "Everyday Skin Tint — Deep 05",
+    "brand": "Meghla Skin",
+    "category": "foundation",
+    "price": 1290,
+    "stock": 6,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo foundation from Meghla Skin, offered in Deep 05.",
+    "specs": {
+      "skin_type": "dry",
+      "shade": "Deep 05",
+      "undertone": "neutral",
+      "finish": "natural",
+      "volume": "30 ml",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": true
+    }
+  },
+  {
+    "slug": "rongdhonu-foundation-12",
+    "name": "Soft Focus Foundation — Fair Neutral",
+    "brand": "Rongdhonu Beauty",
+    "category": "foundation",
+    "price": 1250,
+    "stock": 13,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo foundation from Rongdhonu Beauty, offered in Fair Neutral.",
+    "specs": {
+      "skin_type": "combination",
+      "shade": "Fair Neutral",
+      "undertone": "neutral",
+      "finish": "soft matte",
+      "volume": "30 ml",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": false
+    }
+  },
+  {
+    "slug": "meghla-foundation-13",
+    "name": "Soft Focus Foundation — Medium Golden",
+    "brand": "Meghla Skin",
+    "category": "foundation",
+    "price": 1340,
+    "stock": 20,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo foundation from Meghla Skin, offered in Medium Golden.",
+    "specs": {
+      "skin_type": "normal",
+      "shade": "Medium Golden",
+      "undertone": "warm",
+      "finish": "soft matte",
+      "volume": "30 ml",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": true
+    }
+  },
+  {
+    "slug": "rongdhonu-foundation-14",
+    "name": "Soft Focus Foundation — Deep Warm",
+    "brand": "Rongdhonu Beauty",
+    "category": "foundation",
+    "price": 1490,
+    "stock": 0,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo foundation from Rongdhonu Beauty, offered in Deep Warm.",
+    "specs": {
+      "skin_type": "all",
+      "shade": "Deep Warm",
+      "undertone": "warm",
+      "finish": "soft matte",
+      "volume": "30 ml",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": true
+    }
+  },
+  {
+    "slug": "meghla-foundation-15",
+    "name": "Dew Drop Foundation — Medium Rose",
+    "brand": "Meghla Skin",
+    "category": "foundation",
+    "price": 1150,
+    "stock": 34,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo foundation from Meghla Skin, offered in Medium Rose.",
+    "specs": {
+      "skin_type": "oily",
+      "shade": "Medium Rose",
+      "undertone": "cool",
+      "finish": "dewy",
+      "volume": "28 ml",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": false
+    }
+  },
+  {
+    "slug": "rongdhonu-foundation-16",
+    "name": "Dew Drop Foundation — Deep Neutral",
+    "brand": "Rongdhonu Beauty",
+    "category": "foundation",
+    "price": 1500,
+    "stock": 41,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo foundation from Rongdhonu Beauty, offered in Deep Neutral.",
+    "specs": {
+      "skin_type": "dry",
+      "shade": "Deep Neutral",
+      "undertone": "neutral",
+      "finish": "dewy",
+      "volume": "28 ml",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": true
+    }
+  },
+  {
+    "slug": "meghla-eye-17",
+    "name": "Kajal Pencil — Black",
+    "brand": "Meghla Skin",
+    "category": "eye",
+    "price": 320,
+    "stock": 10,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo eye from Meghla Skin, offered in Black.",
+    "specs": {
+      "skin_type": "combination",
+      "shade": "Black",
+      "undertone": "all",
+      "finish": "matte",
+      "volume": "1.2 g",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": true
+    }
+  },
+  {
+    "slug": "rongdhonu-eye-18",
+    "name": "Meghla Lash Mascara — Jet Black",
+    "brand": "Rongdhonu Beauty",
+    "category": "eye",
+    "price": 550,
+    "stock": 17,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo eye from Rongdhonu Beauty, offered in Jet Black.",
+    "specs": {
+      "skin_type": "normal",
+      "shade": "Jet Black",
+      "undertone": "all",
+      "finish": "natural",
+      "volume": "8 ml",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": false
+    }
+  },
+  {
+    "slug": "meghla-eye-19",
+    "name": "Rongdhonu Brow Definer — Deep Brown",
+    "brand": "Meghla Skin",
+    "category": "eye",
+    "price": 440,
+    "stock": 24,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo eye from Meghla Skin, offered in Deep Brown.",
+    "specs": {
+      "skin_type": "all",
+      "shade": "Deep Brown",
+      "undertone": "all",
+      "finish": "matte",
+      "volume": "0.3 g",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": true
+    }
+  },
+  {
+    "slug": "rongdhonu-eye-20",
+    "name": "Copper Rain Eyeshadow — Copper",
+    "brand": "Rongdhonu Beauty",
+    "category": "eye",
+    "price": 990,
+    "stock": 31,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo eye from Rongdhonu Beauty, offered in Copper.",
+    "specs": {
+      "skin_type": "oily",
+      "shade": "Copper",
+      "undertone": "all",
+      "finish": "shimmer",
+      "volume": "6 g",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": true
+    }
+  },
+  {
+    "slug": "meghla-eye-21",
+    "name": "Sylhet Green Liner — Forest Green",
+    "brand": "Meghla Skin",
+    "category": "eye",
+    "price": 420,
+    "stock": 38,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo eye from Meghla Skin, offered in Forest Green.",
+    "specs": {
+      "skin_type": "dry",
+      "shade": "Forest Green",
+      "undertone": "all",
+      "finish": "satin",
+      "volume": "1.1 g",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": false
+    }
+  },
+  {
+    "slug": "rongdhonu-eye-22",
+    "name": "Soft Smoky Palette — Warm Neutrals",
+    "brand": "Rongdhonu Beauty",
+    "category": "eye",
+    "price": 1240,
+    "stock": 7,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo eye from Rongdhonu Beauty, offered in Warm Neutrals.",
+    "specs": {
+      "skin_type": "combination",
+      "shade": "Warm Neutrals",
+      "undertone": "all",
+      "finish": "mixed",
+      "volume": "12 g",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": true
+    }
+  },
+  {
+    "slug": "meghla-eye-23",
+    "name": "Cloud Nine Eyeliner — Midnight Blue",
+    "brand": "Meghla Skin",
+    "category": "eye",
+    "price": 450,
+    "stock": 0,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo eye from Meghla Skin, offered in Midnight Blue.",
+    "specs": {
+      "skin_type": "normal",
+      "shade": "Midnight Blue",
+      "undertone": "all",
+      "finish": "matte",
+      "volume": "1 ml",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": true
+    }
+  },
+  {
+    "slug": "rongdhonu-blush-24",
+    "name": "Monsoon Cream Blush — Peach Rain",
+    "brand": "Rongdhonu Beauty",
+    "category": "blush",
+    "price": 550,
+    "stock": 21,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo blush from Rongdhonu Beauty, offered in Peach Rain.",
+    "specs": {
+      "skin_type": "all",
+      "shade": "Peach Rain",
+      "undertone": "warm",
+      "finish": "dewy",
+      "volume": "5 g",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": false
+    }
+  },
+  {
+    "slug": "meghla-blush-25",
+    "name": "Meghla Powder Blush — Dusty Rose",
+    "brand": "Meghla Skin",
+    "category": "blush",
+    "price": 700,
+    "stock": 28,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo blush from Meghla Skin, offered in Dusty Rose.",
+    "specs": {
+      "skin_type": "oily",
+      "shade": "Dusty Rose",
+      "undertone": "cool",
+      "finish": "soft matte",
+      "volume": "6 g",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": true
+    }
+  },
+  {
+    "slug": "rongdhonu-blush-26",
+    "name": "Rongdhonu Cheek Tint — Guava",
+    "brand": "Rongdhonu Beauty",
+    "category": "blush",
+    "price": 550,
+    "stock": 35,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo blush from Rongdhonu Beauty, offered in Guava.",
+    "specs": {
+      "skin_type": "dry",
+      "shade": "Guava",
+      "undertone": "neutral",
+      "finish": "natural",
+      "volume": "5 ml",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": true
+    }
+  },
+  {
+    "slug": "meghla-blush-27",
+    "name": "Sundarbans Sunset Blush — Coral",
+    "brand": "Meghla Skin",
+    "category": "blush",
+    "price": 690,
+    "stock": 42,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo blush from Meghla Skin, offered in Coral.",
+    "specs": {
+      "skin_type": "combination",
+      "shade": "Coral",
+      "undertone": "warm",
+      "finish": "satin",
+      "volume": "6 g",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": false
+    }
+  },
+  {
+    "slug": "rongdhonu-blush-28",
+    "name": "Soft Petal Blush — Berry",
+    "brand": "Rongdhonu Beauty",
+    "category": "blush",
+    "price": 640,
+    "stock": 11,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo blush from Rongdhonu Beauty, offered in Berry.",
+    "specs": {
+      "skin_type": "normal",
+      "shade": "Berry",
+      "undertone": "cool",
+      "finish": "matte",
+      "volume": "6 g",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": true
+    }
+  },
+  {
+    "slug": "meghla-blush-29",
+    "name": "Golden Hour Cheek Color — Apricot",
+    "brand": "Meghla Skin",
+    "category": "blush",
+    "price": 890,
+    "stock": 18,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo blush from Meghla Skin, offered in Apricot.",
+    "specs": {
+      "skin_type": "all",
+      "shade": "Apricot",
+      "undertone": "warm",
+      "finish": "shimmer",
+      "volume": "5 g",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": true
+    }
+  },
+  {
+    "slug": "rongdhonu-skincare-30",
+    "name": "Meghla Gentle Cleanser — Fragrance-free",
+    "brand": "Rongdhonu Beauty",
+    "category": "skincare",
+    "price": 550,
+    "stock": 25,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo skincare from Rongdhonu Beauty, offered in Fragrance-free.",
+    "specs": {
+      "skin_type": "oily",
+      "shade": "Fragrance-free",
+      "undertone": "all",
+      "finish": "gentle",
+      "volume": "100 ml",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": false
+    }
+  },
+  {
+    "slug": "meghla-skincare-31",
+    "name": "Rongdhonu Daily Moisturizer — Lightweight",
+    "brand": "Meghla Skin",
+    "category": "skincare",
+    "price": 840,
+    "stock": 0,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo skincare from Meghla Skin, offered in Lightweight.",
+    "specs": {
+      "skin_type": "dry",
+      "shade": "Lightweight",
+      "undertone": "oily",
+      "finish": "natural",
+      "volume": "50 ml",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": true
+    }
+  },
+  {
+    "slug": "rongdhonu-skincare-32",
+    "name": "Meghla Barrier Cream — Rich",
+    "brand": "Rongdhonu Beauty",
+    "category": "skincare",
+    "price": 1050,
+    "stock": 39,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo skincare from Rongdhonu Beauty, offered in Rich.",
+    "specs": {
+      "skin_type": "combination",
+      "shade": "Rich",
+      "undertone": "dry",
+      "finish": "dewy",
+      "volume": "50 ml",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": true
+    }
+  },
+  {
+    "slug": "meghla-skincare-33",
+    "name": "Rongdhonu Gel Moisturizer — Water gel",
+    "brand": "Meghla Skin",
+    "category": "skincare",
+    "price": 850,
+    "stock": 8,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo skincare from Meghla Skin, offered in Water gel.",
+    "specs": {
+      "skin_type": "normal",
+      "shade": "Water gel",
+      "undertone": "combination",
+      "finish": "natural",
+      "volume": "50 ml",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": false
+    }
+  },
+  {
+    "slug": "rongdhonu-skincare-34",
+    "name": "Meghla Hydrating Toner — Hydration",
+    "brand": "Rongdhonu Beauty",
+    "category": "skincare",
+    "price": 740,
+    "stock": 15,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo skincare from Rongdhonu Beauty, offered in Hydration.",
+    "specs": {
+      "skin_type": "all",
+      "shade": "Hydration",
+      "undertone": "all",
+      "finish": "natural",
+      "volume": "100 ml",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": true
+    }
+  },
+  {
+    "slug": "meghla-skincare-35",
+    "name": "Rongdhonu Cleansing Balm — Soft balm",
+    "brand": "Meghla Skin",
+    "category": "skincare",
+    "price": 1090,
+    "stock": 22,
+    "shelf_life_months": 24,
+    "description": "ShadeSathi demo skincare from Meghla Skin, offered in Soft balm.",
+    "specs": {
+      "skin_type": "oily",
+      "shade": "Soft balm",
+      "undertone": "all",
+      "finish": "balm",
+      "volume": "80 g",
+      "ingredients": [
+        "castor seed oil",
+        "vitamin E"
+      ],
+      "vegan": true
+    }
+  }
 ]

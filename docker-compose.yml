@@ -9,10 +9,17 @@ services:
       DEBUG: ${DEBUG:-false}
       DB_HOST: db
       DB_PORT: 5432
-      DB_USER: ${DB_USER:-postgres}
-      DB_PASSWORD: ${DB_PASSWORD:-postgres}
-      DB_NAME: ${DB_NAME:-shadesathi}
+      DB_USER: ${DB_USER:?Set DB_USER in .env}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      DB_NAME: ${DB_NAME:?Set DB_NAME in .env}
       DB_SCHEMA: ${DB_SCHEMA:-shadesathi}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      LLM_API_KEY: ${LLM_API_KEY:?Set LLM_API_KEY in .env}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      EMBEDDING_BASE_URL: http://embeddings:80
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-intfloat/multilingual-e5-small}
+      EMBEDDING_DIMENSION: ${EMBEDDING_DIMENSION:-384}
     volumes:
       - ./app:/app/app
       - ./alembic:/app/alembic
@@ -20,6 +27,13 @@ services:
     depends_on:
       db:
         condition: service_healthy
+      embeddings:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
     command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
 
   db:
@@ -41,5 +55,20 @@ services:
       timeout: 5s
       retries: 10
 
+  embeddings:
+    image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.7
+    container_name: shadesathi-embeddings
+    command: ["--model-id", "${EMBEDDING_MODEL:-intfloat/multilingual-e5-small}"]
+    ports:
+      - "8080:80"
+    volumes:
+      - shadesathi-embedding-cache:/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:80/health >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
 volumes:
   shadesathi-db-data:
+  shadesathi-embedding-cache:

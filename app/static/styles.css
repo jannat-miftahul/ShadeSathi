@@ -12,6 +12,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin: 0; min-width: 320px; }
 button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }
@@ -115,3 +116,26 @@ h2 { margin: 0; font-size: 24px; letter-spacing: -.7px; }
   .form-grid { grid-template-columns: 1fr; }
   .wide { grid-column: auto; }
 }
+
+.auth-strip { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:24px; padding:14px 18px; border:1px solid var(--line); border-radius:12px; background:#fff; color:var(--ink-muted); font-size:13px; }
+.login-form { display:flex; align-items:center; gap:8px; }
+.login-form input { width:170px; min-height:38px; font-size:13px; }
+.login-form .button { min-height:38px; }
+.workspace-extras { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:22px; }
+.extra-panel, .chat-panel { padding:18px 20px; }
+.panel-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.panel-heading .eyebrow { margin:0 0 5px; }
+.panel-heading h2 { font-size:20px; }
+.simple-list { min-height:45px; padding-top:14px; color:var(--ink-muted); font-size:13px; }
+.simple-list p { margin:0; padding:9px 0; border-top:1px solid var(--line); color:#35453a; }
+.chat-panel { margin-top:22px; border:1px solid var(--line); border-radius:16px; background:#fff; }
+.language-hint { color:var(--ink-muted); font-size:12px; }
+.chat-messages { display:flex; flex-direction:column; gap:8px; min-height:80px; max-height:280px; overflow-y:auto; margin:16px 0; padding:12px; border-radius:10px; background:#f7f9f7; }
+.chat-messages p { max-width:85%; margin:0; padding:9px 12px; border-radius:10px; font-size:13px; line-height:1.5; }
+.chat-user { align-self:flex-end; background:#e6f2eb; }
+.chat-answer { align-self:flex-start; background:#fff; border:1px solid var(--line); }
+.chat-note { color:var(--ink-muted); }
+.chat-messages small { color:var(--ink-muted); font-size:10px; }
+.chat-form { display:flex; gap:8px; }
+.chat-form input { flex:1; }
+@media (max-width:680px) { .auth-strip { align-items:flex-start; flex-direction:column; } .login-form { width:100%; flex-wrap:wrap; } .login-form input { flex:1 1 130px; width:auto; } .workspace-extras { grid-template-columns:1fr; } .panel-heading { align-items:flex-start; } }

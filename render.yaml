@@ -1,0 +1,53 @@
+services:
+  - type: web
+    name: shadesathi-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: APP_NAME
+        value: ShadeSathi
+      - key: DEBUG
+        value: "false"
+      - key: DB_HOST
+        fromDatabase:
+          name: shadesathi-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: shadesathi-db
+          property: port
+      - key: DB_USER
+        fromDatabase:
+          name: shadesathi-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: shadesathi-db
+          property: password
+      - key: DB_NAME
+        fromDatabase:
+          name: shadesathi-db
+          property: database
+      - key: DB_SCHEMA
+        value: public
+      - key: JWT_SECRET
+        generateValue: true
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_BASE_URL
+        value: https://api.openai.com/v1
+      - key: LLM_MODEL
+        value: gpt-4o-mini
+      - key: EMBEDDING_BASE_URL
+        sync: false
+      - key: EMBEDDING_MODEL
+        value: intfloat/multilingual-e5-small
+      - key: EMBEDDING_DIMENSION
+        value: "384"
+
+databases:
+  - name: shadesathi-db
+    plan: free
+    databaseName: shadesathi
+    user: shadesathi

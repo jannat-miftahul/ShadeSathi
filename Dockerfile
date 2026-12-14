@@ -36,6 +36,8 @@ ENV PATH="/app/.venv/bin:$PATH" \
 COPY --chown=app:app app/ ./app/
 COPY --chown=app:app alembic.ini ./
 COPY --chown=app:app alembic/ ./alembic/
+COPY --chown=app:app scripts/ ./scripts/
+COPY --chown=app:app data/ ./data/
 COPY --chown=app:app docker-entrypoint.sh ./docker-entrypoint.sh
 
 USER app
