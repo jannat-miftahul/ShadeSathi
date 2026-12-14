@@ -1,6 +1,6 @@
 from functools import lru_cache
 
-from pydantic import SecretStr, field_validator
+from pydantic import AliasChoices, Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import URL
 
@@ -16,9 +16,14 @@ class Settings(BaseSettings):
     DB_NAME: str
     DB_SCHEMA: str = "shadesathi"
     JWT_SECRET: SecretStr
-    LLM_API_KEY: SecretStr
+    LLM_API_KEY: SecretStr = Field(
+        validation_alias=AliasChoices("OPENAI_API_KEY", "LLM_API_KEY")
+    )
     LLM_BASE_URL: str = "https://api.openai.com/v1"
-    LLM_MODEL: str = "gpt-4o-mini"
+    LLM_MODEL: str = Field(
+        default="gpt-4o-mini",
+        validation_alias=AliasChoices("OPENAI_MODEL", "LLM_MODEL"),
+    )
     EMBEDDING_PROVIDER: str = "tei"
     EMBEDDING_BASE_URL: str = "http://embeddings:80"
     EMBEDDING_MODEL: str = "intfloat/multilingual-e5-small"
