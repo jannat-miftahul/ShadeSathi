@@ -1,4 +1,4 @@
-"""Chunk and embed shop policy files into pgvector."""
+"""Chunk and embed shop policy files into pgvector once."""
 
 import asyncio
 from pathlib import Path
@@ -38,11 +38,16 @@ async def main() -> None:
         else:
             for path in sorted(DATA_DIR.glob("*.md")):
                 for content in chunks(path.read_text(encoding="utf-8")):
-                    session.add(KnowledgeChunk(source_title=path.stem.replace("-", " ").title(), content=content,
-                                               embedding=await embed(content, passage=True)))
+                    session.add(
+                        KnowledgeChunk(
+                            source_title=path.stem.replace("-", " ").title(),
+                            content=content,
+                            embedding=await embed(content, passage=True),
+                        )
+                    )
             await session.commit()
+            print("Policy documents embedded and indexed.")
     await engine.dispose()
-    print("Policy documents embedded and indexed.")
 
 
 if __name__ == "__main__":
