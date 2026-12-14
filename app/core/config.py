@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     LLM_API_KEY: SecretStr
     LLM_BASE_URL: str = "https://api.openai.com/v1"
     LLM_MODEL: str = "gpt-4o-mini"
+    EMBEDDING_PROVIDER: str = "tei"
     EMBEDDING_BASE_URL: str = "http://embeddings:80"
     EMBEDDING_MODEL: str = "intfloat/multilingual-e5-small"
     EMBEDDING_DIMENSION: int = 384
