@@ -1,4 +1,4 @@
-"""Chunk and embed shop policy files into pgvector."""
+"""Chunk and embed shop policy files into pgvector once."""
 
 import asyncio
 from pathlib import Path
@@ -6,7 +6,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from sqlalchemy import delete
+from sqlalchemy import func, select
 
 from app.db.session import SessionLocal, engine
 from app.integrations.embeddings.client import embed
@@ -30,14 +30,24 @@ def chunks(text: str, size: int = 700) -> list[str]:
 
 async def main() -> None:
     async with SessionLocal() as session:
-        await session.execute(delete(KnowledgeChunk))
-        for path in sorted(DATA_DIR.glob("*.md")):
-            for content in chunks(path.read_text(encoding="utf-8")):
-                session.add(KnowledgeChunk(source_title=path.stem.replace("-", " ").title(), content=content,
-                                           embedding=await embed(content, passage=True)))
-        await session.commit()
+        existing = await session.scalar(
+            select(func.count()).select_from(KnowledgeChunk)
+        )
+        if existing:
+            print("Policy documents already indexed; skipping ingestion.")
+        else:
+            for path in sorted(DATA_DIR.glob("*.md")):
+                for content in chunks(path.read_text(encoding="utf-8")):
+                    session.add(
+                        KnowledgeChunk(
+                            source_title=path.stem.replace("-", " ").title(),
+                            content=content,
+                            embedding=await embed(content, passage=True),
+                        )
+                    )
+            await session.commit()
+            print("Policy documents embedded and indexed.")
     await engine.dispose()
-    print("Policy documents embedded and indexed.")
 
 
 if __name__ == "__main__":
