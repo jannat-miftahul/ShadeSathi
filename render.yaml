@@ -47,6 +47,10 @@ services:
         value: text-embedding-3-small
       - key: EMBEDDING_DIMENSION
         value: "384"
+      - key: SEED_DEMO_CATALOG
+        value: "true"
+      - key: INGEST_KNOWLEDGE_ON_START
+        value: "true"
 
 databases:
   - name: shadesathi-db
