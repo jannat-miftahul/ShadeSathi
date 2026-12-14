@@ -8,7 +8,7 @@ The target customer is an independent cosmetics seller handling dozens of daily 
 
 ## Setup
 
-Requirements: Python 3.12, uv, and Docker Compose. Copy `.env.example` to `.env`; set a private database password, a random `JWT_SECRET` of at least 32 characters, and an OpenAI-compatible `LLM_API_KEY`.
+Requirements: Python 3.12, uv, and Docker Compose. Copy `.env.example` to `.env`; set a private database password, a random `JWT_SECRET` of at least 32 characters, and `OPENAI_API_KEY`.
 
 ```bash
 cp .env.example .env
@@ -110,7 +110,7 @@ The server exposes `search_products`, `low_stock_report`, the `shop://catalog/su
 
 ## Deployment
 
-`render.yaml` provisions a Docker web service and Postgres. Set `LLM_API_KEY` and `EMBEDDING_BASE_URL` in Render. The bundled multilingual CPU embedding container may be too heavy for a small Render instance; use a hosted multilingual embedding API that returns 384-dimensional E5-compatible vectors if it exceeds available memory. The backend must be configured with that API's base URL and any required credentials before ingesting documents. The live Swagger page is `/docs`.
+`render.yaml` provisions a Docker web service and Postgres. On Render, set `OPENAI_API_KEY`; the Blueprint generates `JWT_SECRET` and uses the same OpenAI key for chat and 384-dimensional `text-embedding-3-small` vectors. In Docker Compose, the app keeps using the local multilingual E5 embedding container. The live Swagger page is `/docs`.
 
 ## Submission links
 

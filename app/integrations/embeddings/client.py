@@ -9,7 +9,9 @@ async def embed(text: str, *, passage: bool = False) -> list[float]:
         async with httpx.AsyncClient(timeout=60) as client:
             response = await client.post(
                 settings.EMBEDDING_BASE_URL.rstrip("/") + "/embeddings",
-                headers={"Authorization": f"Bearer {settings.LLM_API_KEY.get_secret_value()}"},
+                headers={
+                    "Authorization": f"Bearer {settings.LLM_API_KEY.get_secret_value()}"
+                },
                 json={
                     "model": settings.EMBEDDING_MODEL,
                     "input": text,

@@ -33,11 +33,11 @@ services:
         value: public
       - key: JWT_SECRET
         generateValue: true
-      - key: LLM_API_KEY
+      - key: OPENAI_API_KEY
         sync: false
       - key: LLM_BASE_URL
         value: https://api.openai.com/v1
-      - key: LLM_MODEL
+      - key: OPENAI_MODEL
         value: gpt-5.6-sol
       - key: EMBEDDING_PROVIDER
         value: openai
@@ -47,6 +47,10 @@ services:
         value: text-embedding-3-small
       - key: EMBEDDING_DIMENSION
         value: "384"
+      - key: SEED_DEMO_CATALOG
+        value: "true"
+      - key: INGEST_KNOWLEDGE_ON_START
+        value: "true"
 
 databases:
   - name: shadesathi-db
