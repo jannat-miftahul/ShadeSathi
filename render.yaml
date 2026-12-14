@@ -33,11 +33,11 @@ services:
         value: public
       - key: JWT_SECRET
         generateValue: true
-      - key: LLM_API_KEY
+      - key: OPENAI_API_KEY
         sync: false
       - key: LLM_BASE_URL
         value: https://api.openai.com/v1
-      - key: LLM_MODEL
+      - key: OPENAI_MODEL
         value: gpt-5.6-sol
       - key: EMBEDDING_PROVIDER
         value: openai
